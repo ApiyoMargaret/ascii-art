@@ -2,7 +2,7 @@ package ascii
 
 import "testing"
 
-func TestRender(t *testing.T) {
+func TestGenerateASCII(t *testing.T) {
 	// Mock map representing only the character 'A' for simplicity
 	mockMap := map[rune] []string{
 		'A': {
@@ -19,7 +19,7 @@ func TestRender(t *testing.T) {
 
 	// test for an empty input
 	t.Run("Empty input", func(t *testing.T) {
-		got := Render("", mockMap)
+		got := GenerateASCII("", mockMap)
 		if got != "" {
 			t.Errorf("Expected empty string, got %q", got)
 		}
@@ -27,7 +27,7 @@ func TestRender(t *testing.T) {
 
 	// test for a single character 'A'
 		t.Run("Single character", func(t *testing.T) {
-		got := Render("A", mockMap)
+		got := GenerateASCII("A", mockMap)
 
 		// 8 lines of A expected
 		if !strings.Contains(got, "AAAAA") {
