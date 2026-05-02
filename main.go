@@ -1,6 +1,7 @@
 package main
 
 import (
+	"ascii-art/ascii" 
 	"fmt"
 	"os"
 )
