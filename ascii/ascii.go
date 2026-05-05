@@ -12,8 +12,8 @@ func GenerateASCII(input string, bannerName string) (string, error) {
 	}
 
 	// Loads from banners/standard.txt, etc.
-	filePath := "banners/" + bannerName + ".txt"
-	bannerMap, err := banner.LoadBanner(filePath)
+	
+	bannerMap, err := banner.LoadBanner(bannerName)
 	if err != nil {
 		return "", err
 	}
