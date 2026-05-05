@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"ascii-art/ascii"
 )
 
 func main() {
