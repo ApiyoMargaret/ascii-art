@@ -33,7 +33,7 @@ func main() {
 	}
 
 	// Generate ASCII art
-	asciiArt, err := GenerateASCII(inputString, bannerFileName)
+	asciiArt, err := ascii.GenerateASCII(inputString, bannerFileName)
 	if err != nil {
 		fmt.Printf("Error generating ASCII art: %v\n", err)
 		os.Exit(1)
