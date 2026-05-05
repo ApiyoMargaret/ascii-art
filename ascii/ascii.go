@@ -33,12 +33,12 @@ func GenerateASCII(input string, bannerName string) (string, error) {
 
 		for line := 0; line < 8; line++ {
 			for _, char := range part {
-				idx := int(char)
-				if idx >= 0 && idx < len(bannerMap) {
-					lines := bannerMap[idx]
-					result.WriteByte(lines[line])
+				// 'char' comes from your: for _, char := range part
+				if lines, ok := bannerMap[char]; ok {
+    			// lines[line] is a string, so we use WriteString
+    				result.WriteString(lines[line])
 				} else {
-					return "", fmt.Errorf("character %q not found", char)
+    				return "", fmt.Errorf("character %q not found", char)
 				}
 			}
 			result.WriteString("\n")
